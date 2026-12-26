@@ -27,13 +27,16 @@ first_wallpaper() {
 }
 
 WALL="${1:-}"
-if [[ -z "$WALL" ]]; then
+if [[ -z "$WALL" && -s "$STATE_FILE" ]]; then
+	IFS= read -r WALL <"$STATE_FILE" || WALL=""
+fi
+WALL="${WALL/#\~/$HOME}"
+if [[ -z "$WALL" || ! -f "$WALL" ]]; then
 	WALL="$HOME/.config/hypr/wallpapers/mountains.png"
 fi
 if [[ ! -f "$WALL" ]]; then
 	WALL="$(first_wallpaper)"
 fi
-WALL="${WALL/#\~/$HOME}"
 
 # Stop the current instance and wait for it to release the output.
 pkill -x swaybg 2>/dev/null || true
