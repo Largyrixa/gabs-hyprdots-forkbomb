@@ -40,11 +40,11 @@ while (($#)); do
 	-f | --force) FORCE_CONFIGS=1 ;;
 	-H | --hyprspace) INSTALL_HYPRSPACE=1 ;;
 	-n | --dry-run) DRY_RUN=1 ;;
+	-R | --removecoconut) REMOVE_COCONUT=1;;
 	-h | --help)
 		usage
 		exit 0
 		;;
-	-R | --removecoconut) REMOVE_COCONUT=1;;
 	*)
 		printf 'install.sh: unknown option: %s\n' "$1" >&2
 		usage >&2
