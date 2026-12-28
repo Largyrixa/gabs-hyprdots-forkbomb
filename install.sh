@@ -25,7 +25,7 @@ Options:
   -H, --hyprspace   Install and enable the Hyprspace plugin.
   -n, --dry-run     Print the actions without changing files.
   -h, --help        Show this help.
-  -R, --removecoconut  Remove the 'coconut.png' file for better performance.
+  -R, --remcoconut  Remove the 'coconut.png' file for better performance.
 
 Existing files are backed up under
 $XDG_STATE_HOME/dotfiles-backups/<timestamp> (default: ~/.local/state).
